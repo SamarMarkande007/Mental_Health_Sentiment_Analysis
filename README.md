@@ -119,7 +119,7 @@ Used **TF-IDF Vectorization**:
 
 - Stratified splitting  
 - `class_weight='balanced'`  
-- Optimized using **Macro F1 Score**
+- Optimized using **Weighted F1 Score**
 
 ---
 
@@ -131,11 +131,11 @@ Metrics used:
 - Precision  
 - Recall  
 - F1 Score  
-- **Macro F1 Score (Primary Metric)**  
+- **Weighted F1 Score (Primary Metric)**  
 
 ---
 
-### 🧠 Why Macro F1?
+### 🧠 Why Weighted F1?
 
 - Treats all classes equally  
 - Prevents bias toward majority classes  
@@ -156,7 +156,7 @@ Metrics used:
 
 Performed using **GridSearchCV**:
 
-```python
+
 param_grid = {
     'C': [0.01, 0.1, 1, 10],
     'loss': ['hinge', 'squared_hinge'],
@@ -167,7 +167,9 @@ C = 0.1
 
 👉 Improved generalization and reduced overfitting
 
-🧪 Sample Prediction
+---
+
+## 🧪 Sample Prediction
 
 Input:
 
@@ -183,12 +185,17 @@ Interactive text input
 Real-time prediction
 Color-coded outputs
 Safety alerts for high-risk cases
-📸 Screenshots
+
+---
+
+## 📸 Screenshots
 
 ![Mental Health UI](images/ui.png)
 
+---
 
-🛠 Tech Stack
+
+## 🛠 Tech Stack
 Python
 Scikit-learn
 NLTK
@@ -196,25 +203,33 @@ Pandas
 Matplotlib / Seaborn
 Streamlit
 
-📁 Project Structure
+---
+
+## 📁 Project Structure
 src/              → core modules  
 notebooks/        → experimentation  
 artifacts/        → saved models  
 data/             → (ignored via .gitignore)  
 app.py            → Streamlit UI  
 
-⚠️ Disclaimer
+---
+
+## ⚠️ Disclaimer
 
 This project is not a medical diagnosis tool.
 It is intended for educational purposes only.
 Always consult a qualified professional for mental health support.
 
-🚀 Future Improvements
+---
+
+## 🚀 Future Improvements
 Use transformer models (BERT)
 Improve class balance
 Add explainability (feature importance)
 Deploy as web application
 
-👨‍💻 Author
+---
+
+## 👨‍💻 Author
 
 Samar Markande
