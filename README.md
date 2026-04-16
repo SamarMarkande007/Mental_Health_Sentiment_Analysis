@@ -1,12 +1,12 @@
-# 🧠 AI Mental Health Assistant
+# 🧠 Mental Health Text Classification (NLP Mini Project)
 
-An end-to-end Machine Learning project that detects mental health conditions from user text and provides supportive, safety-aware responses through an interactive Streamlit application.
+An end-to-end **Machine Learning project** that classifies mental health conditions from user text and provides supportive, safety-aware responses through an interactive **Streamlit UI**.
 
 ---
 
 ## 🚀 Overview
 
-This project builds a *Mental Health Classification System* that analyzes textual input and predicts psychological conditions such as:
+This project implements a **mental health classification system** that analyzes user-written text and predicts psychological conditions such as:
 
 - Anxiety  
 - Depression  
@@ -16,30 +16,36 @@ This project builds a *Mental Health Classification System* that analyzes textua
 - Suicidal  
 - Normal  
 
-The system is designed with a *safety-first approach*, especially for detecting high-risk cases like suicidal intent.
+The system is designed with a **safety-first approach**, especially for detecting high-risk cases like suicidal intent.
 
 ---
 
 ## 🎯 Objective
 
-- Build a reliable NLP-based classification model  
-- Handle *class imbalance effectively*  
-- Prioritize *recall for critical classes (e.g., Suicidal)*  
-- Provide real-time predictions via a UI  
-- Deliver meaningful and supportive responses  
+- Build a reliable **NLP-based classification model**  
+- Handle **class imbalance effectively**  
+- Prioritize **recall for critical classes (e.g., Suicidal)**  
+- Provide **real-time predictions via UI**  
+- Deliver **supportive and meaningful responses**  
 
 ---
 
 ## 📊 Dataset
 
-- Mental Health Sentiment Dataset (~26,350 samples)
-- 7 labeled mental health categories
-- Real-world user-like text inputs
+- Mental Health Sentiment Dataset (~26,350 samples)  
+- 7 labeled mental health categories  
+- Real-world user-like text inputs  
+
+> ⚠️ Dataset is not included in this repository. Please place it inside:
+
+data/raw/dataset.csv
 
 ---
 
 ## ⚙️ Project Workflow
-Raw Text → Cleaning → Tokenization → Lemmatization → TF-IDF → Model Training → Evaluation → Deployment
+
+
+Raw Text → Cleaning → Tokenization → Lemmatization → TF-IDF → Model Training → Evaluation → UI Deployment
 
 ---
 
@@ -48,14 +54,13 @@ Raw Text → Cleaning → Tokenization → Lemmatization → TF-IDF → Model Tr
 The following preprocessing steps were applied:
 
 - Lowercasing text  
-- Expanding contractions  
-- Removing special characters & URLs  
-- Tokenization using NLTK  
-- Stopword removal  
+- Removing special characters and noise  
+- Tokenization (NLTK)  
+- Stopword removal *(keeping negations like "not")*  
 - Lemmatization (WordNet)  
-- Rejoining tokens into clean sentences  
+- Rejoining tokens  
 
-👉 This step ensures the model learns *meaningful linguistic patterns instead of noise*.
+👉 Ensures the model learns **meaningful linguistic patterns instead of noise**
 
 ---
 
@@ -65,23 +70,23 @@ The following preprocessing steps were applied:
 - Analyzed class distribution  
 - Visualized class imbalance  
 
-### 📌 Insight:
-- Dataset is *imbalanced*
-- “Suicidal” and “Anxiety” are dominant classes
+### 📌 Key Insight:
+- Dataset is **imbalanced**
+- Certain emotional classes dominate
 
 ---
 
 ## 🔢 Feature Engineering
 
-Used *TF-IDF Vectorization*:
+Used **TF-IDF Vectorization**:
 
-- max_features = 6000  
-- ngram_range = (1,2)  
-- sublinear_tf = True  
-- min_df = 2  
-- max_df = 0.95  
+- `max_features = 6000`  
+- `ngram_range = (1,2)`  
+- `sublinear_tf = True`  
+- `min_df = 2`  
+- `max_df = 0.95`  
 
-👉 Converts text into numerical form while preserving important word importance.
+👉 Converts text into numerical form while preserving important features
 
 ---
 
@@ -89,17 +94,17 @@ Used *TF-IDF Vectorization*:
 
 - 80% Training  
 - 20% Testing  
-- Used *stratified sampling* to preserve class distribution  
+- Used **stratified sampling**  
 
 ---
 
 ## 🤖 Models Implemented
 
-### 🔹 1. Support Vector Machine (SVM) ✅ BEST MODEL
+### 🔹 1. Support Vector Machine (SVM) ✅ *Best Model*
 
-- Algorithm: LinearSVC
+- Algorithm: `LinearSVC`  
 - Handles high-dimensional sparse data efficiently  
-- Used class_weight='balanced'  
+- Used `class_weight='balanced'`  
 
 ---
 
@@ -112,23 +117,21 @@ Used *TF-IDF Vectorization*:
 
 ## ⚖️ Class Imbalance Handling
 
-Handled using:
-
 - Stratified splitting  
-- class_weight='balanced'  
-- Macro F1 optimization  
+- `class_weight='balanced'`  
+- Optimized using **Macro F1 Score**
 
 ---
 
 ## 📈 Model Evaluation
 
-Evaluation metrics used:
+Metrics used:
 
 - Accuracy  
 - Precision  
 - Recall  
 - F1 Score  
-- *Macro F1 Score (primary metric)*  
+- **Macro F1 Score (Primary Metric)**  
 
 ---
 
@@ -136,7 +139,7 @@ Evaluation metrics used:
 
 - Treats all classes equally  
 - Prevents bias toward majority classes  
-- Crucial for detecting minority classes like *Suicidal*
+- Crucial for detecting minority classes like *Suicidal*  
 
 ---
 
@@ -151,7 +154,7 @@ Evaluation metrics used:
 
 ## 🔧 Hyperparameter Tuning
 
-Performed using *GridSearchCV*:
+Performed using **GridSearchCV**:
 
 ```python
 param_grid = {
@@ -162,7 +165,7 @@ param_grid = {
 ✅ Best Parameters:
 C = 0.1
 
-Improved generalization and reduced overfitting.
+👉 Improved generalization and reduced overfitting
 
 🧪 Sample Prediction
 
@@ -172,6 +175,46 @@ I do not feel like living anymore
 
 Output:
 
-Prediction: Suicidal
-⚠️ Please seek immediate help
+Prediction: Suicidal  
+⚠️ Please seek immediate help  
 📞 Helpline (India): 9272333922
+💻 UI (Streamlit App)
+Interactive text input
+Real-time prediction
+Color-coded outputs
+Safety alerts for high-risk cases
+📸 Screenshots
+
+![Mental Health UI](images/ui.png)
+
+
+🛠 Tech Stack
+Python
+Scikit-learn
+NLTK
+Pandas
+Matplotlib / Seaborn
+Streamlit
+
+📁 Project Structure
+src/              → core modules  
+notebooks/        → experimentation  
+artifacts/        → saved models  
+data/             → (ignored via .gitignore)  
+app.py            → Streamlit UI  
+
+⚠️ Disclaimer
+
+This project is not a medical diagnosis tool.
+It is intended for educational purposes only.
+Always consult a qualified professional for mental health support.
+
+🚀 Future Improvements
+Use transformer models (BERT)
+Improve class balance
+Add explainability (feature importance)
+Deploy as web application
+
+👨‍💻 Author
+
+Samar Markande
